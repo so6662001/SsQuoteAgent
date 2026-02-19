@@ -19,7 +19,6 @@ from app.services.voice_service import transcribe_voice
 from app.services.category_service import (
     get_category_by_name, get_missing_fields_description, FIELD_LABELS,
 )
-from app.services.inventory_matcher import match_and_generate_quotes
 from app.services.pricing_engine import generate_quote_options
 from app.services.order_service import create_order_from_session
 
@@ -98,12 +97,17 @@ class ConversationManager:
         parse_result = await parse_inquiry_with_llm(text)
 
         existing_items = session.inquiry_items or []
+        existing_objs = [InquiryItem(**it) if isinstance(it, dict) else it for it in existing_items]
 
         if parse_result.items:
             merged_items = self._merge_items(existing_items, parse_result.items)
             session.inquiry_items = [item.model_dump() for item in merged_items]
+        elif existing_objs:
+            # 没有解析出新商品，尝试将文本信息补充到已有商品上
+            merged_items = self._supplement_existing_items(existing_objs, text)
+            session.inquiry_items = [item.model_dump() for item in merged_items]
         else:
-            merged_items = [InquiryItem(**it) for it in existing_items] if existing_items else []
+            merged_items = []
 
         if not merged_items:
             return BotResponse(
@@ -374,6 +378,41 @@ class ConversationManager:
             )
 
     # ============ 辅助方法 ============
+
+    def _supplement_existing_items(
+        self, existing: List[InquiryItem], text: str
+    ) -> List[InquiryItem]:
+        """将补充信息合并到已有询价项中（用户回复的补充信息可能不含品类）"""
+        from app.services.nlp_parser import (
+            _extract_material, _extract_origin, _extract_quantity_weight,
+            _extract_tolerance, _extract_unit_weight, _extract_specification,
+        )
+        text_lower = text.lower()
+
+        material = _extract_material(text_lower)
+        origin = _extract_origin(text)
+        qty, weight = _extract_quantity_weight(text)
+        tolerance = _extract_tolerance(text)
+        unit_weight = _extract_unit_weight(text)
+
+        for item in existing:
+            spec = _extract_specification(text, item.category)
+            if spec and not item.specification:
+                item.specification = spec
+            if material and not item.material:
+                item.material = material
+            if origin and not item.origin:
+                item.origin = origin
+            if qty and not item.quantity:
+                item.quantity = qty
+            if weight and not item.weight:
+                item.weight = weight
+            if tolerance and not item.tolerance:
+                item.tolerance = tolerance
+            if unit_weight and not item.unit_weight:
+                item.unit_weight = unit_weight
+
+        return existing
 
     def _merge_items(
         self, existing: List[dict], new_items: List[InquiryItem]
