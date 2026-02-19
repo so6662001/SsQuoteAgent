@@ -49,9 +49,10 @@ class Settings(BaseSettings):
     MAX_NEGOTIATION_DISCOUNT: float = 0.05
     RECOMMENDATION_COUNT: int = 3
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
+    model_config = {
+        "env_file": ".env",
+        "env_file_encoding": "utf-8",
+    }
 
 
 settings = Settings()

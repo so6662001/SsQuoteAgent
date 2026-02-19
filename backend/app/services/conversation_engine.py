@@ -100,7 +100,7 @@ class ConversationEngine:
         if not parse_result.items:
             return BotReply(
                 session_id=session.session_id,
-                message="请告诉我您需要询价的钢材品种、规格和数量，例如："螺纹钢 Φ20 HRB400E 100吨"。",
+                message='请告诉我您需要询价的钢材品种、规格和数量，例如："螺纹钢 Φ20 HRB400E 100吨"。',
                 state=session.state,
             )
 
@@ -225,7 +225,7 @@ class ConversationEngine:
         if target_price is None:
             return BotReply(
                 session_id=session.session_id,
-                message="请直接告诉我您的期望价格，例如"3500"或"3500一吨"。",
+                message='请直接告诉我您的期望价格，例如"3500"或"3500一吨"。',
                 state=SessionState.NEGOTIATING,
             )
 
@@ -371,7 +371,7 @@ class ConversationEngine:
                 return {
                     "item_index": i,
                     "fields": ["category"],
-                    "question": f""{item.category}"暂不在我们的品类库中，请确认品种名称或联系客服添加。",
+                    "question": f'"{item.category}"暂不在我们的品类库中，请确认品种名称或联系客服添加。',
                 }
 
             if category.default_material and not item.material:
