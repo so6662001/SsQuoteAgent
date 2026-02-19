@@ -1,0 +1,100 @@
+{
+  "categories": [
+    {
+      "name": "螺纹钢",
+      "code": "LWG",
+      "required_fields": ["specification", "material", "quantity_or_weight"],
+      "optional_fields": ["origin", "tolerance"],
+      "spec_pattern": "直径，如Φ12、Φ16、Φ20、Φ25等",
+      "aliases": ["螺纹", "螺纹钢筋", "三级螺纹", "抗震螺纹"]
+    },
+    {
+      "name": "盘螺",
+      "code": "PL",
+      "required_fields": ["specification", "material", "quantity_or_weight"],
+      "optional_fields": ["origin"],
+      "spec_pattern": "直径，如Φ6、Φ8、Φ10、Φ12等",
+      "aliases": ["盘螺", "盘条螺纹"]
+    },
+    {
+      "name": "热轧卷板",
+      "code": "RZJB",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["material", "origin"],
+      "spec_pattern": "厚度*宽度，如3.0*1500、4.75*1500等",
+      "aliases": ["热卷", "热轧卷", "热轧板卷"]
+    },
+    {
+      "name": "冷轧卷板",
+      "code": "LZJB",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["material", "origin"],
+      "spec_pattern": "厚度*宽度，如0.5*1250、1.0*1250等",
+      "aliases": ["冷卷", "冷轧卷", "冷轧板卷", "冷板"]
+    },
+    {
+      "name": "中厚板",
+      "code": "ZHB",
+      "required_fields": ["specification", "material", "quantity_or_weight"],
+      "optional_fields": ["origin", "tolerance"],
+      "spec_pattern": "厚度*宽度*长度，如20*2200*8000等",
+      "aliases": ["中板", "厚板", "普板", "锰板"]
+    },
+    {
+      "name": "H型钢",
+      "code": "HXG",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["material", "origin"],
+      "spec_pattern": "高*宽*腹板厚*翼缘厚，如200*200*8*12、300*300*10*15等",
+      "aliases": ["H钢", "H型钢", "工字钢"]
+    },
+    {
+      "name": "角钢",
+      "code": "JG",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["material", "origin"],
+      "spec_pattern": "边宽*边厚，如50*5、75*6等",
+      "aliases": ["角铁", "等边角钢", "不等边角钢"]
+    },
+    {
+      "name": "槽钢",
+      "code": "CG",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["material", "origin"],
+      "spec_pattern": "型号，如10#、14#、20#等",
+      "aliases": ["槽铁"]
+    },
+    {
+      "name": "圆钢",
+      "code": "YG",
+      "required_fields": ["specification", "material", "quantity_or_weight"],
+      "optional_fields": ["origin"],
+      "spec_pattern": "直径，如Φ20、Φ50等",
+      "aliases": ["棒材", "圆棒"]
+    },
+    {
+      "name": "无缝管",
+      "code": "WFG",
+      "required_fields": ["specification", "material", "quantity_or_weight"],
+      "optional_fields": ["origin", "tolerance"],
+      "spec_pattern": "外径*壁厚，如89*4.5、108*6等",
+      "aliases": ["无缝钢管"]
+    },
+    {
+      "name": "镀锌管",
+      "code": "DXG",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["origin"],
+      "spec_pattern": "外径*壁厚或DN规格，如DN50、48*3.5等",
+      "aliases": ["镀锌钢管", "白管"]
+    },
+    {
+      "name": "方管",
+      "code": "FG",
+      "required_fields": ["specification", "quantity_or_weight"],
+      "optional_fields": ["origin"],
+      "spec_pattern": "边长*壁厚，如40*40*2.5、50*50*3等",
+      "aliases": ["方矩管", "矩管", "矩形管"]
+    }
+  ]
+}
